@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aroks CRM Open — безкоштовна CRM система</title>
+  <meta name="description" content="Безкоштовна Open Source CRM система для відділів продажу та рекрутингу. Без обмежень по кількості користувачів.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #10b981;
+      --bg-gradient-start: #0f172a;
+      --bg-gradient-end: #1e3a5f;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --card-border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--card-border);
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover,
+    .lang-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--text) 0%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--text);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid var(--card-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      background: rgba(37, 99, 235, 0.1);
+    }
+
+    .features {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 50px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 30px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .installation {
+      padding: 60px 0;
+    }
+
+    .install-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .install-steps {
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .install-steps li {
+      counter-increment: step;
+      padding: 16px 0;
+      padding-left: 50px;
+      position: relative;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .install-steps li:last-child {
+      border-bottom: none;
+    }
+
+    .install-steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .install-steps h4 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .install-steps p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .code-block {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-top: 10px;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 0.875rem;
+      overflow-x: auto;
+      color: #e2e8f0;
+    }
+
+    .requirements {
+      padding: 40px 0;
+    }
+
+    .req-list {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .req-item {
+      text-align: center;
+    }
+
+    .req-item strong {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .req-item span {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .cta {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--card-border);
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .footer-copy {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .install-card {
+        padding: 24px;
+      }
+    }
+
+    [data-lang] {
+      display: none;
+    }
+
+    [data-lang="uk"] {
+      display: block;
+    }
+
+    .inline-lang {
+      display: none;
+    }
+
+    .inline-lang[data-lang="uk"] {
+      display: inline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="/" class="logo">Aroks<span>CRM</span> Open</a>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-switch-lang="uk">UA</button>
+        <button class="lang-btn" data-switch-lang="pl">PL</button>
+        <button class="lang-btn" data-switch-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>
+          <span class="inline-lang" data-lang="uk">Безкоштовна CRM система</span>
+          <span class="inline-lang" data-lang="pl">Darmowy system CRM</span>
+          <span class="inline-lang" data-lang="en">Free CRM System</span>
+        </h1>
+        <p>
+          <span class="inline-lang" data-lang="uk">Open Source CRM для відділів продажу та рекрутингу. Без обмежень по кількості користувачів. Встановлюйте на свій хостинг.</span>
+          <span class="inline-lang" data-lang="pl">Open Source CRM dla działów sprzedaży i rekrutacji. Bez ograniczeń liczby użytkowników. Instaluj na własnym hostingu.</span>
+          <span class="inline-lang" data-lang="en">Open Source CRM for sales and recruiting departments. No user limits. Install on your own hosting.</span>
+        </p>
+        <div class="btn-group">
+          <a href="https://github.com/aroksds1/aroksds-php/archive/refs/heads/main.zip" class="btn btn-primary" download>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>
+            <span class="inline-lang" data-lang="uk">Завантажити ZIP</span>
+            <span class="inline-lang" data-lang="pl">Pobierz ZIP</span>
+            <span class="inline-lang" data-lang="en">Download ZIP</span>
+          </a>
+          <a href="https://github.com/aroksds1/aroksds-php" class="btn btn-secondary" target="_blank">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <h2 class="section-title">
+          <span class="inline-lang" data-lang="uk">Можливості</span>
+          <span class="inline-lang" data-lang="pl">Funkcje</span>
+          <span class="inline-lang" data-lang="en">Features</span>
+        </h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">👥</div>
+            <h3>
+              <span class="inline-lang" data-lang="uk">Без обмежень користувачів</span>
+              <span class="inline-lang" data-lang="pl">Bez limitu użytkowników</span>
+              <span class="inline-lang" data-lang="en">No User Limits</span>
+            </h3>
+            <p>
+              <span class="inline-lang" data-lang="uk">Додавайте скільки завгодно співробітників без додаткових витрат на ліцензії.</span>
+              <span class="inline-lang" data-lang="pl">Dodawaj dowolną liczbę pracowników bez dodatkowych kosztów licencji.</span>
+              <span class="inline-lang" data-lang="en">Add as many employees as you need without additional license costs.</span>
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>
+              <span class="inline-lang" data-lang="uk">Управління кандидатами</span>
+              <span class="inline-lang" data-lang="pl">Zarządzanie kandydatami</span>
+              <span class="inline-lang" data-lang="en">Candidate Management</span>
+            </h3>
+            <p>
+              <span class="inline-lang" data-lang="uk">Додавання, редагування, пошук та фільтрація карток кандидатів.</span>
+              <span class="inline-lang" data-lang="pl">Dodawanie, edycja, wyszukiwanie i filtrowanie kart kandydatów.</span>
+              <span class="inline-lang" data-lang="en">Add, edit, search and filter candidate cards.</span>
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <h3>
+              <span class="inline-lang" data-lang="uk">Налаштовувані етапи</span>
+              <span class="inline-lang" data-lang="pl">Konfigurowalne etapy</span>
+              <span class="inline-lang" data-lang="en">Customizable Stages</span>
+            </h3>
+            <p>
+              <span class="inline-lang" data-lang="uk">Адаптуйте етапи та статуси під ваші бізнес-процеси.</span>
+              <span class="inline-lang" data-lang="pl">Dostosuj etapy i statusy do swoich procesów biznesowych.</span>
+              <span class="inline-lang" data-lang="en">Adapt stages and statuses to your business processes.</span>
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">✅</div>
+            <h3>
+              <span class="inline-lang" data-lang="uk">Завдання та нагадування</span>
+              <span class="inline-lang" data-lang="pl">Zadania i przypomnienia</span>
+              <span class="inline-lang" data-lang="en">Tasks & Reminders</span>
+            </h3>
+            <p>
+              <span class="inline-lang" data-lang="uk">Система задач для рекрутерів з підзадачами та коментарями.</span>
+              <span class="inline-lang" data-lang="pl">System zadań dla rekruterów z podzadaniami i komentarzami.</span>
+              <span class="inline-lang" data-lang="en">Task system for recruiters with subtasks and comments.</span>
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📥</div>
+            <h3>
+              <span class="inline-lang" data-lang="uk">Імпорт / Експорт</span>
+              <span class="inline-lang" data-lang="pl">Import / Eksport</span>
+              <span class="inline-lang" data-lang="en">Import / Export</span>
+            </h3>
+            <p>
+              <span class="inline-lang" data-lang="uk">Робота з Excel файлами для імпорту та експорту даних.</span>
+              <span class="inline-lang" data-lang="pl">Praca z plikami Excel do importu i eksportu danych.</span>
+              <span class="inline-lang" data-lang="en">Work with Excel files for data import and export.</span>
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <h3>
+              <span class="inline-lang" data-lang="uk">Багатомовність</span>
+              <span class="inline-lang" data-lang="pl">Wielojęzyczność</span>
+              <span class="inline-lang" data-lang="en">Multi-language</span>
+            </h3>
+            <p>
+              <span class="inline-lang" data-lang="uk">Українська та польська локалізації з підтримкою Gettext.</span>
+              <span class="inline-lang" data-lang="pl">Ukraińska i polska lokalizacja z obsługą Gettext.</span>
+              <span class="inline-lang" data-lang="en">Ukrainian and Polish localizations with Gettext support.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="requirements">
+      <div class="container">
+        <h2 class="section-title">
+          <span class="inline-lang" data-lang="uk">Вимоги</span>
+          <span class="inline-lang" data-lang="pl">Wymagania</span>
+          <span class="inline-lang" data-lang="en">Requirements</span>
+        </h2>
+        <div class="req-list">
+          <div class="req-item">
+            <strong>PHP 8.0+</strong>
+            <span>
+              <span class="inline-lang" data-lang="uk">або новіше</span>
+              <span class="inline-lang" data-lang="pl">lub nowszy</span>
+              <span class="inline-lang" data-lang="en">or newer</span>
+            </span>
+          </div>
+          <div class="req-item">
+            <strong>MySQL 5.7+</strong>
+            <span>/ MariaDB 10.3+</span>
+          </div>
+          <div class="req-item">
+            <strong>Composer</strong>
+            <span>
+              <span class="inline-lang" data-lang="uk">для залежностей</span>
+              <span class="inline-lang" data-lang="pl">dla zależności</span>
+              <span class="inline-lang" data-lang="en">for dependencies</span>
+            </span>
+          </div>
+          <div class="req-item">
+            <strong>Web Server</strong>
+            <span>Apache / Nginx</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="installation">
+      <div class="container">
+        <h2 class="section-title">
+          <span class="inline-lang" data-lang="uk">Встановлення</span>
+          <span class="inline-lang" data-lang="pl">Instalacja</span>
+          <span class="inline-lang" data-lang="en">Installation</span>
+        </h2>
+        <div class="install-card">
+          <ol class="install-steps">
+            <li>
+              <h4>
+                <span class="inline-lang" data-lang="uk">Завантажте та розпакуйте</span>
+                <span class="inline-lang" data-lang="pl">Pobierz i rozpakuj</span>
+                <span class="inline-lang" data-lang="en">Download and extract</span>
+              </h4>
+              <p>
+                <span class="inline-lang" data-lang="uk">Завантажте ZIP-архів та розпакуйте його на вашому сервері.</span>
+                <span class="inline-lang" data-lang="pl">Pobierz archiwum ZIP i rozpakuj je na swoim serwerze.</span>
+                <span class="inline-lang" data-lang="en">Download the ZIP archive and extract it on your server.</span>
+              </p>
+              <div class="code-block">unzip aroksds-php-main.zip -d /var/www/html/</div>
+            </li>
+            <li>
+              <h4>
+                <span class="inline-lang" data-lang="uk">Встановіть залежності</span>
+                <span class="inline-lang" data-lang="pl">Zainstaluj zależności</span>
+                <span class="inline-lang" data-lang="en">Install dependencies</span>
+              </h4>
+              <p>
+                <span class="inline-lang" data-lang="uk">Використовуйте Composer для встановлення PHP-залежностей.</span>
+                <span class="inline-lang" data-lang="pl">Użyj Composer do instalacji zależności PHP.</span>
+                <span class="inline-lang" data-lang="en">Use Composer to install PHP dependencies.</span>
+              </p>
+              <div class="code-block">cd /var/www/html/aroksds-php-main && composer install</div>
+            </li>
+            <li>
+              <h4>
+                <span class="inline-lang" data-lang="uk">Налаштуйте конфігурацію</span>
+                <span class="inline-lang" data-lang="pl">Skonfiguruj ustawienia</span>
+                <span class="inline-lang" data-lang="en">Configure settings</span>
+              </h4>
+              <p>
+                <span class="inline-lang" data-lang="uk">Скопіюйте файл .env.example у .env та вкажіть параметри бази даних.</span>
+                <span class="inline-lang" data-lang="pl">Skopiuj plik .env.example do .env i podaj parametry bazy danych.</span>
+                <span class="inline-lang" data-lang="en">Copy .env.example to .env and set your database parameters.</span>
+              </p>
+              <div class="code-block">cp .env.example .env</div>
+            </li>
+            <li>
+              <h4>
+                <span class="inline-lang" data-lang="uk">Запустіть веб-інсталятор</span>
+                <span class="inline-lang" data-lang="pl">Uruchom instalator webowy</span>
+                <span class="inline-lang" data-lang="en">Run web installer</span>
+              </h4>
+              <p>
+                <span class="inline-lang" data-lang="uk">Відкрийте у браузері адресу вашого сайту з /install.php та пройдіть майстер встановлення.</span>
+                <span class="inline-lang" data-lang="pl">Otwórz w przeglądarce adres strony z /install.php i przejdź przez kreator instalacji.</span>
+                <span class="inline-lang" data-lang="en">Open your site URL with /install.php in browser and follow the installation wizard.</span>
+              </p>
+              <div class="code-block">https://your-domain.com/install.php</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>
+          <span class="inline-lang" data-lang="uk">Потрібна допомога?</span>
+          <span class="inline-lang" data-lang="pl">Potrzebujesz pomocy?</span>
+          <span class="inline-lang" data-lang="en">Need help?</span>
+        </h2>
+        <p>
+          <span class="inline-lang" data-lang="uk">Відвідайте офіційну сторінку для отримання професійної підтримки та хмарної версії.</span>
+          <span class="inline-lang" data-lang="pl">Odwiedź oficjalną stronę, aby uzyskać profesjonalne wsparcie i wersję w chmurze.</span>
+          <span class="inline-lang" data-lang="en">Visit the official page for professional support and cloud version.</span>
+        </p>
+        <a href="https://aroksds.com/uk/arokscrm" class="btn btn-primary" target="_blank">
+          <span class="inline-lang" data-lang="uk">Офіційна сторінка Aroks CRM</span>
+          <span class="inline-lang" data-lang="pl">Oficjalna strona Aroks CRM</span>
+          <span class="inline-lang" data-lang="en">Official Aroks CRM Page</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/aroksds1/aroksds-php" target="_blank">GitHub</a>
+        <a href="https://aroksds.com/uk/arokscrm" target="_blank">AroksDS.com</a>
+        <a href="https://github.com/aroksds1/aroksds-php/blob/main/LICENSE" target="_blank">AGPL-3.0</a>
+      </div>
+      <p class="footer-copy">© 2025 Aroks CRM Open. 
+        <span class="inline-lang" data-lang="uk">Ліцензія AGPL-3.0</span>
+        <span class="inline-lang" data-lang="pl">Licencja AGPL-3.0</span>
+        <span class="inline-lang" data-lang="en">AGPL-3.0 License</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const langBtns = document.querySelectorAll('[data-switch-lang]');
+      const langElements = document.querySelectorAll('[data-lang]');
+
+      function setLang(lang) {
+        langElements.forEach(el => {
+          if (el.dataset.lang === lang) {
+            el.style.display = el.classList.contains('inline-lang') ? 'inline' : 'block';
+          } else {
+            el.style.display = 'none';
+          }
+        });
+
+        langBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.switchLang === lang);
+        });
+
+        document.documentElement.lang = lang;
+        localStorage.setItem('aroks-lang', lang);
+
+        const titles = {
+          uk: 'Aroks CRM Open — безкоштовна CRM система',
+          pl: 'Aroks CRM Open — darmowy system CRM',
+          en: 'Aroks CRM Open — Free CRM System'
+        };
+        document.title = titles[lang] || titles.uk;
+      }
+
+      langBtns.forEach(btn => {
+        btn.addEventListener('click', () => setLang(btn.dataset.switchLang));
+      });
+
+      const savedLang = localStorage.getItem('aroks-lang');
+      const browserLang = navigator.language.slice(0, 2);
+      const defaultLang = savedLang || (['uk', 'pl', 'en'].includes(browserLang) ? browserLang : 'uk');
+      setLang(defaultLang);
+    })();
+  </script>
+</body>
+</html>
